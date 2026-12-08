@@ -9,9 +9,9 @@ import type { CompletedRound, Player } from '@echecs/swiss';
 import type { TournamentData, Player as TournamentPlayer } from '@echecs/trf';
 
 /**
- * Generates a random rating from a normal distribution centered around 1700,
- * std dev 400, clamped to [1000, 2800]. Uses the Box-Muller transform.
- */
+Generates a random rating from a normal distribution centered around 1700,
+std dev 400, clamped to [1000, 2800]. Uses the Box-Muller transform.
+*/
 function randomRating(random: () => number): number {
   const u1 = random();
   const u2 = random();
@@ -23,8 +23,8 @@ function randomRating(random: () => number): number {
 }
 
 /**
- * Maps a numeric simulateResult return value (0, 0.5, 1) to a string game result.
- */
+Maps a numeric simulateResult return value (0, 0.5, 1) to a string game result.
+*/
 function numericToResult(value: 0 | 0.5 | 1): 'black' | 'draw' | 'white' {
   if (value === 1) {
     return 'white';
@@ -38,14 +38,14 @@ function numericToResult(value: 0 | 0.5 | 1): 'black' | 'draw' | 'white' {
 }
 
 /**
- * Creates a simulated tournament from scratch and returns a TRF16 string.
- *
- * 1. Seed a PRNG (deterministic when seed provided)
- * 2. Generate player pool with random ratings
- * 3. For each round: call pair(), assign results via FIDE probability table
- * 4. Build a TournamentData object compatible with @echecs/trf stringify
- * 5. Return TRF16 string
- */
+Creates a simulated tournament from scratch and returns a TRF16 string.
+
+1. Seed a PRNG (deterministic when seed provided)
+2. Generate player pool with random ratings
+3. For each round: call pair(), assign results via FIDE probability table
+4. Build a TournamentData object compatible with @echecs/trf stringify
+5. Return TRF16 string
+*/
 function generate(options: GenerateOptions): string {
   const seed = options.seed ?? Date.now();
   const random = createPrng(seed);
@@ -129,9 +129,9 @@ function applyGameResult(
 }
 
 /**
- * Converts the internal player/game representation into a TournamentData object
- * that @echecs/trf can stringify.
- */
+Converts the internal player/game representation into a TournamentData object
+that @echecs/trf can stringify.
+*/
 function buildTrfTournament(
   players: Player[],
   allRounds: CompletedRound[],
@@ -158,11 +158,7 @@ function buildTrfTournament(
   const sortedPlayers = [...players].toSorted((a, b) => {
     const scoreA = playerScores.get(a.id) ?? 0;
     const scoreB = playerScores.get(b.id) ?? 0;
-    if (scoreB !== scoreA) {
-      return scoreB - scoreA;
-    }
-
-    return Number(a.id) - Number(b.id);
+    return scoreB === scoreA ? Number(a.id) - Number(b.id) : scoreB - scoreA;
   });
 
   const rankMap = new Map<string, number>();

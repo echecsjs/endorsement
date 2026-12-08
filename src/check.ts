@@ -12,9 +12,9 @@ import type { Player } from '@echecs/swiss';
 type ParsedTrf = NonNullable<ReturnType<typeof parse>>;
 
 /**
- * Converts a parsed TRF tournament into the Player[] + CompletedRound[] structure
- * that pair() expects.
- */
+Converts a parsed TRF tournament into the Player[] + CompletedRound[] structure
+that pair() expects.
+*/
 function trfToSwiss(tournament: ParsedTrf | null): TournamentData | undefined {
   if (!tournament) {
     return undefined;
@@ -35,27 +35,25 @@ function trfToSwiss(tournament: ParsedTrf | null): TournamentData | undefined {
 }
 
 /**
- * Extracts expected pairings for a round from parsed TRF data. Returns
- * [white, black][] pairs excluding byes.
- */
+Extracts expected pairings for a round from parsed TRF data. Returns
+[white, black][] pairs excluding byes.
+*/
 function extractRoundPairings(
   tournament: ParsedTrf,
   round: number,
 ): [string, string][] {
   const completedRound = tournament.completedRounds[round - 1];
-  if (!completedRound) {
-    return [];
-  }
-
-  return completedRound.games.map(
-    (game) => [game.white, game.black] as [string, string],
-  );
+  return completedRound
+    ? completedRound.games.map(
+        (game) => [game.white, game.black] as [string, string],
+      )
+    : [];
 }
 
 /**
- * Finds players with pre-assigned absences (H/F/Z byes) to exclude from
- * pairing input. 'pairing' byes are assigned by the algorithm, not pre-assigned.
- */
+Finds players with pre-assigned absences (H/F/Z byes) to exclude from
+pairing input. 'pairing' byes are assigned by the algorithm, not pre-assigned.
+*/
 function extractAbsentPlayers(
   tournament: ParsedTrf,
   round: number,
@@ -77,9 +75,9 @@ function extractAbsentPlayers(
 }
 
 /**
- * Orchestrates the FPC: parse TRF, for each round build prior games, call
- * pair(), compare against expected. Returns structured results.
- */
+Orchestrates the FPC: parse TRF, for each round build prior games, call
+pair(), compare against expected. Returns structured results.
+*/
 function check(trfContent: string, options?: CheckOptions): CheckResult {
   const tournament = parse(trfContent);
   const data = trfToSwiss(tournament);

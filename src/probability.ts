@@ -1,10 +1,10 @@
 /**
- * FIDE expected score table (C.04.A A.5).
- *
- * Maps rating difference (0-735) to expected score for the higher-rated player.
- * Each entry covers a range of rating differences — the table uses the upper
- * bound of each range as the key.
- */
+FIDE expected score table (C.04.A A.5).
+
+Maps rating difference (0-735) to expected score for the higher-rated player.
+Each entry covers a range of rating differences — the table uses the upper
+bound of each range as the key.
+*/
 const FIDE_TABLE: [number, number][] = [
   [3, 0.5],
   [10, 0.51],
@@ -59,9 +59,9 @@ const FIDE_TABLE: [number, number][] = [
 ];
 
 /**
- * Returns the FIDE expected score for the higher-rated player given a rating
- * difference. Clamps to 0.50-0.99.
- */
+Returns the FIDE expected score for the higher-rated player given a rating
+difference. Clamps to 0.50-0.99.
+*/
 function fideExpectedScore(ratingDiff: number): number {
   const absDiff = Math.abs(ratingDiff);
   for (const [threshold, score] of FIDE_TABLE) {
@@ -73,13 +73,13 @@ function fideExpectedScore(ratingDiff: number): number {
 }
 
 /**
- * Given an expected score for white, a PRNG, produce a game result (1, 0.5, 0)
- * from white's perspective.
- *
- * Uses a simple three-way split: the expected score determines the win/loss
- * balance, while a fixed draw rate of ~33% keeps realistic diversity. The draw
- * rate scales down as the rating gap grows.
- */
+Given an expected score for white, a PRNG, produce a game result (1, 0.5, 0)
+from white's perspective.
+
+Uses a simple three-way split: the expected score determines the win/loss
+balance, while a fixed draw rate of ~33% keeps realistic diversity. The draw
+rate scales down as the rating gap grows.
+*/
 function simulateResult(
   expectedWhite: number,
   random: () => number,

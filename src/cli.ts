@@ -8,9 +8,9 @@ import { generate } from './generate.js';
 import type { CheckOptions, GenerateOptions } from './types.js';
 
 /**
- * Parses a round range string like "3", "1-5", or "2,4,7" into an array of
- * round numbers.
- */
+Parses a round range string like "3", "1-5", or "2,4,7" into an array of
+round numbers.
+*/
 function parseRounds(value: string): number[] {
   const rounds: number[] = [];
   for (const part of value.split(',')) {
