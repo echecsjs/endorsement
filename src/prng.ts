@@ -1,7 +1,7 @@
 /**
- * Mulberry32 — a simple seeded 32-bit PRNG.
- * Returns a function producing deterministic floats in [0, 1).
- */
+Mulberry32 — a simple seeded 32-bit PRNG.
+Returns a function producing deterministic floats in [0, 1).
+*/
 function createPrng(seed: number): () => number {
   // eslint-disable-next-line unicorn/prefer-math-trunc -- bitwise OR forces 32-bit integer overflow
   let s = seed | 0;
