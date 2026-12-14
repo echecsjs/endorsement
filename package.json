@@ -32,7 +32,7 @@
     "eslint-plugin-import-x": "^4.19.0",
     "eslint-plugin-unicorn": "^80.0.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "tsdown": "^0.23.9",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
