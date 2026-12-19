@@ -15,6 +15,7 @@ type ParsedTrf = NonNullable<ReturnType<typeof parse>>;
 Converts a parsed TRF tournament into the Player[] + CompletedRound[] structure
 that pair() expects.
 */
+// eslint-disable-next-line unicorn/no-null -- parse() from @echecs/trf returns null on failure
 function trfToSwiss(tournament: ParsedTrf | null): TournamentData | undefined {
   if (!tournament) {
     return undefined;
